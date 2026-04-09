@@ -1,0 +1,205 @@
+/* === MCL Multi Column 样式 === */
+
+/* MCL Multi Column Core Styles - 支持 multi-column callout 分栏展示 */
+
+body {
+	/* for list column, grid and card */
+	--list-min-width: 200px;
+	--col-rule-color: var(--background-modifier-border);
+	--col-rule-width: 1px;
+	--list-grid-min-width: 250px;
+	--list-grid-wide-min-width: 350px;
+}
+
+/* === Multi Column Callout (MCC) === */
+	/* common MCC variables */
+	body {
+		--mcc-img-snw-display: none;
+		--callout-min-width: 200px;
+		--callout-nowrap-min-width: 250px;
+		--callout-gap: 1em;
+		--callout-margin: 0px;
+	}
+	[data-callout="multi-column"].callout {
+		--callout-blend-mode: normal;
+	}
+
+	/* -- Main MCC Code -- */
+		/* Override Quartz's default callout styles for multi-column - use blockquote selector */
+		blockquote[data-callout="multi-column"].callout {
+			background: unset; 
+			border: unset; 
+			margin: unset; 
+			padding: unset; 
+			clear: both;
+		}
+		
+		/* Hide the multi-column title */
+		blockquote[data-callout="multi-column"].callout > .callout-title { 
+			display: none !important; 
+		}
+		
+		/* Override Quartz's grid layout on callout-content */
+		blockquote[data-callout="multi-column"].callout > .callout-content {
+			display: block !important; 
+			grid-template-rows: unset !important;
+		}
+		
+		/* Make callout-content-inner the flex container */
+		blockquote[data-callout="multi-column"].callout > .callout-content > .callout-content-inner {
+			display: flex !important; 
+			flex-wrap: wrap; 
+			gap: var(--callout-gap); 
+			overflow: visible !important; /* override hidden */
+		}
+		
+		/* Make child callouts flex items */
+		blockquote[data-callout="multi-column"].callout .callout-content-inner > blockquote.callout { 
+			flex: 1 1 var(--callout-min-width); 
+			margin: 0 !important;
+			display: flex !important;
+			flex-direction: column;
+		}
+		
+		/* Ensure child callout content grows vertically */
+		blockquote[data-callout="multi-column"].callout .callout-content-inner > blockquote.callout > .callout-content { 
+			flex-grow: 1;
+			display: block !important; /* override any grid */
+			grid-template-rows: unset !important;
+		}
+		
+		/* Override any nested callout-content-inner as well */
+		blockquote[data-callout="multi-column"].callout .callout-content-inner > blockquote.callout > .callout-content > .callout-content-inner {
+			overflow: visible !important;
+		}
+		
+		/* Center align images in multi-column callouts */
+		blockquote[data-callout="multi-column"].callout .callout-content-inner > blockquote.callout img {
+			display: block;
+			margin-left: auto;
+			margin-right: auto;
+		}
+
+	/* -- Fixed Width definition -- */
+	blockquote[data-callout-metadata*="fw"].callout.callout.callout { flex-grow: 0; flex-shrink: 0;}
+	blockquote[data-callout-metadata*="fw1"].callout.callout.callout.callout { flex-basis: 100px; width: 100px; }
+	blockquote[data-callout-metadata*="fw2"].callout.callout.callout.callout { flex-basis: 200px; width: 200px; }
+	blockquote[data-callout-metadata*="fw3"].callout.callout.callout.callout { flex-basis: 300px; width: 300px; }
+	blockquote[data-callout-metadata*="fw4"].callout.callout.callout.callout { flex-basis: 400px; width: 400px; }
+	blockquote[data-callout-metadata*="fw5"].callout.callout.callout.callout { flex-basis: 500px; width: 500px; }
+
+	/* metadata "wide-x" to control subcallout flexible max width */
+	blockquote[data-callout="multi-column"].callout .callout-content-inner > blockquote.callout[data-callout-metadata*="wide-2"] { flex-grow: 2; }
+	blockquote[data-callout="multi-column"].callout .callout-content-inner > blockquote.callout[data-callout-metadata*="wide-3"] { flex-grow: 3; }
+	blockquote[data-callout="multi-column"].callout .callout-content-inner > blockquote.callout[data-callout-metadata*="wide-4"] { flex-grow: 4; }
+	blockquote[data-callout="multi-column"].callout .callout-content-inner > blockquote.callout[data-callout-metadata*="wide-5"] { flex-grow: 5; }
+
+	/* -- MCC Variant - Flexible Height for Subcallout / Children -- */
+	blockquote[data-callout="multi-column"][data-callout-metadata*="flex-h"].callout { align-items: flex-start; }
+
+	/* -- MCC Variation - No Wrap Option -- */
+	blockquote[data-callout="multi-column"][data-callout-metadata*="no-wrap"].callout > .callout-content > .callout-content-inner {
+		flex-wrap: nowrap !important; 
+		overflow-x: scroll;
+	}
+	blockquote[data-callout="multi-column"][data-callout-metadata*="no-wrap"].callout .callout-content-inner > blockquote.callout { 
+		flex-shrink: 0; 
+	}
+
+/* === Blank Container === */
+	/* "blank-container" - no bg, no border, no title */
+	blockquote[data-callout*="blank"].callout {--callout-blend-mode: normal;}
+	blockquote[data-callout*="blank"].callout > .callout-title { display: none; }
+	blockquote[data-callout*="blank"].callout > .callout-content {display: contents;}
+	blockquote[data-callout*="blank"].callout { 
+		border: 0; 
+		padding-top: 0; 
+		padding-inline: 5px; 
+		background: unset; 
+		box-shadow: unset; 
+	}
+
+	/* -- No Margin for only child -- */
+	blockquote[data-callout*="blank"].callout .callout-content > p:only-child {
+		margin-block: 0;
+	}
+
+/* === Wide Page Support === */
+	body .wide-page { --file-line-width: 100%; }
+
+/* === Image Gallery using <p> and Callout === */
+	body{
+		--img-border-radius: 15px;
+		--img-max-height: 300px;
+		--img-max-width: 350px;
+		--img-max-height-list: 270px;
+		--img-max-width-list: 300px;
+		--callout-gallery-gap: 5px;
+		--gallery-snw-display: none;
+	}
+
+	img {border-radius: var(--img-border-radius);}
+
+	/* Gallery using <p> and Callout */
+	.image-gallery .markdown-rendered div:has(> p .image-embed) > p,
+	blockquote[data-callout-metadata*="gallery"].callout > .callout-content > p {
+		display: flex; 
+		gap: var(--callout-gallery-gap); 
+		margin-top: calc( var(--callout-gallery-gap) ); 
+		margin-bottom: 0; 
+	}
+	
+	.image-gallery .markdown-rendered div:has(> p .image-embed) { 
+		margin-top: var(--callout-gallery-gap); 
+	}
+	
+	blockquote[data-callout-metadata*="gallery"].callout > .callout-content { 
+		--callout-content-padding: 0.5rem 0 0 0; 
+	}
+	
+	/* Introduce subtle border and make the gallery as object-fit: cover */
+	.image-gallery .markdown-rendered div:has(> p .image-embed) > p img,
+	blockquote[data-callout-metadata*="gallery"].callout > .callout-content > p img {
+		max-height: var(--img-max-height); 
+		border: 1px solid var(--background-modifier-border); 
+		object-fit: cover; 
+		display: block;
+	}
+
+/* === List Column === */
+	/* define the column gap and column rule */
+	.two-column-list div > ul,   .two-column-list-block,
+	.three-column-list div > ul,  .three-column-list-block,
+	.four-column-list div > ul,  .four-column-list-block,
+	.multi-column-list div > ul,  .multi-column-list-block {
+		column-gap: 3rem; 
+		column-rule: var(--col-rule-width) solid var(--col-rule-color); 
+	}
+
+	/* define the column count for fixed number of columns */
+	@media (min-width: 500px ){
+		.two-column-list div > ul,   .two-column-list-block {columns: 2; }
+		.three-column-list div > ul,  .three-column-list-block {columns: 3; }
+		.four-column-list div > ul,  .four-column-list-block {columns: 4; }
+	}
+	
+	.multi-column-list div > ul,  .multi-column-list-block { 
+		column-width: var(--list-min-width); 
+	}
+
+/* === Image Float === */
+	body {
+		--float-left-margin: 4px 12px 4px 0;
+		--float-right-margin: 4px 0 4px 12px;
+		--float-snw-display: none;
+	}
+
+	/* float in both Live Preview and Reading View */
+	img[alt^="left"], img[alt^="float-left"] { 
+		float: left; 
+		margin: var(--float-left-margin); 
+	}
+	img[alt^="right"], img[alt^="float-right"] { 
+		float: right; 
+		margin: var(--float-right-margin); 
+	} 

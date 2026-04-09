@@ -99,6 +99,7 @@ export const FrontMatter: QuartzTransformerPlugin<Partial<Options>> = (userOpts)
             if (cssclasses) data.cssclasses = cssclasses
 
             const socialImage = coalesceAliases(data, ["socialImage", "image", "cover"])
+            const banner = coalesceAliases(data, ["banner"])
 
             const created = coalesceAliases(data, ["created", "date"])
             if (created) {
@@ -118,6 +119,7 @@ export const FrontMatter: QuartzTransformerPlugin<Partial<Options>> = (userOpts)
             if (published) data.published = published
 
             if (socialImage) data.socialImage = socialImage
+            if (banner) data.banner = banner
 
             // Remove duplicate slugs
             const uniqueSlugs = [...new Set(allSlugs)]
@@ -151,6 +153,7 @@ declare module "vfile" {
         enableToc: string
         cssclasses: string[]
         socialImage: string
+        banner: string
         comments: boolean | string
       }>
   }
