@@ -12,6 +12,8 @@
     "url": "https://github.com/jackyzha0/quartz.git"
   },
   "scripts": {
+    "prebuild": "node custom_tools/preprocess-obsidian.js",
+    "build": "quartz build",
     "quartz": "./quartz/bootstrap-cli.mjs",
     "docs": "npx quartz build --serve -d docs",
     "check": "tsc --noEmit && npx prettier . --check",
@@ -61,6 +63,7 @@
     "mdast-util-to-string": "^4.0.0",
     "micromorph": "^0.4.5",
     "minimatch": "^10.1.1",
+    "obsidian-dataview": "^0.5.68",
     "pixi.js": "^8.15.0",
     "preact": "^10.28.2",
     "preact-render-to-string": "^6.6.5",
