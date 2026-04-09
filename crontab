@@ -1,0 +1,8 @@
+# 设置环境变量
+SHELL=/bin/bash
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+HOME=/root
+NODE_PATH=/usr/src/app/node_modules
+
+# 每小时执行一次预构建，并记录日志
+0 * * * * cd /usr/src/app && npm run prebuild >> /var/log/cron.log 2>&1 
